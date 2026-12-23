@@ -1,8 +1,8 @@
 # Active Directory PowerShell Wiki
 
-A plain-language reference for managing Active Directory from PowerShell, for people who are new to AD or can't remember every command.
+A reference/guide for managing Active Directory from PowerShell.
 
-### 📖 [Open the wiki](https://github.com/p111111111uto/Active-Directory-PowerShell-Wiki/wiki)
+### [Open the wiki](https://github.com/p111111111uto/Active-Directory-PowerShell-Wiki/wiki)
 
 | You are... | Start with |
 |---|---|
