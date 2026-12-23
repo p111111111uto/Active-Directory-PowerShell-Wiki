@@ -16,7 +16,3 @@ The examples use a made-up domain, `example.com`. [Your environment](docs/wiki/Y
 ## Found a mistake?
 
 [Open an issue](https://github.com/p111111111uto/Active-Directory-PowerShell-Wiki/issues) with the page and what went wrong. Please leave out real usernames, domains and server names.
-
-## Editing the wiki
-
-The pages live in [`docs/wiki/`](docs/wiki). Edit them there, then run `scripts/publish-wiki.sh` in Git Bash to copy them to the Wiki tab. Edits made directly in the Wiki tab are replaced the next time you publish.
