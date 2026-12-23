@@ -8,7 +8,7 @@ A reference/guide for managing Active Directory from PowerShell.
 |---|---|
 | New to Active Directory | [Active Directory basics](docs/wiki/Active-Directory-Basics.md) |
 | Trying to get something done | [Task list](docs/wiki/Home.md) |
-| Looking for syntax you forgot | [Cheat sheet](docs/wiki/Cheat-Sheet.md) |
+| Looking for syntax | [Cheat sheet](docs/wiki/Cheat-Sheet.md) |
 | Staring at an error | [Troubleshooting](docs/wiki/Troubleshooting.md) |
 
 The examples use a made-up domain, `example.com`. [Your environment](docs/wiki/Your-Environment.md) shows how to find the values for yours.
