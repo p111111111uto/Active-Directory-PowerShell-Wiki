@@ -1,6 +1,6 @@
-**[Home](Home.md)** · **[Cheat sheet](Cheat-Sheet.md)**
+**[Home](Home.md)**
 
-**Start here**
+**Getting started**
 
 1. [Active Directory basics](Active-Directory-Basics.md)
 2. [Before we begin](Before-We-Begin.md)
@@ -9,15 +9,17 @@
 5. [Finding objects](Finding-Objects.md)
 6. [Making changes safely](Making-Changes-Safely.md)
 
-**Tasks**
+**Administration**
 
 - [Users](User-Account-Administration.md)
 - [Groups](Group-Administration-and-Membership.md)
 - [Computers](Computer-Account-Administration.md)
-- [OUs](Organizational-Unit-Administration.md)
+- [Organizational units](Organizational-Unit-Administration.md)
 - [Moving and deleting](Moving-and-Deleting-AD-Objects.md)
 
-**Look it up**
+**Reference**
 
+- [Cheat sheet](Cheat-Sheet.md)
+- [Syntax reference](Syntax-Reference.md)
 - [User properties](User-Properties.md)
 - [Troubleshooting](Troubleshooting.md)

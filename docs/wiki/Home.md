@@ -1,40 +1,49 @@
-A plain-language reference for managing Active Directory from PowerShell. Look up the task, copy the command, swap in your own names.
+A reference/guide for managing Active Directory from PowerShell. Look up the task, copy the command, swap in the respective names for your environment.
 
-## I need to...
+## Quick Reference
 
 | Task | Command | Details |
 |---|---|---|
-| 🔍 Look someone up | `Get-ADUser jsmith` | [Finding objects](Finding-Objects.md) |
-| 🔓 Unlock an account | `Unlock-ADAccount jsmith` | [Users](User-Account-Administration.md#unlock-an-account) |
-| 🔑 Reset a password | `Set-ADAccountPassword` | [Users](User-Account-Administration.md#reset-a-password) |
-| 👤 Create a user | `New-ADUser` | [Users](User-Account-Administration.md#create-a-user) |
-| 🚪 Disable someone who left | `Disable-ADAccount jsmith` | [Users](User-Account-Administration.md#disable-or-enable-an-account) |
-| 👥 Add someone to a group | `Add-ADGroupMember 'App-Users' -Members jsmith` | [Groups](Group-Administration-and-Membership.md#add-or-remove-members) |
-| 💻 Manage a computer account | `Get-ADComputer PC-012` | [Computers](Computer-Account-Administration.md) |
-| 📁 Create or change an OU | `New-ADOrganizationalUnit` | [OUs](Organizational-Unit-Administration.md) |
-| 📦 Move, delete or restore something | `Move-ADObject` | [Moving and deleting](Moving-and-Deleting-AD-Objects.md) |
-| 🚑 Make sense of an error | | [Troubleshooting](Troubleshooting.md) |
+| Look someone up | `Get-ADUser` | [Finding objects](Finding-Objects.md) |
+| Unlock an account | `Unlock-ADAccount` | [Users](User-Account-Administration.md#unlock-an-account) |
+| Reset a password | `Set-ADAccountPassword` | [Users](User-Account-Administration.md#reset-a-password) |
+| Create a user | `New-ADUser` | [Users](User-Account-Administration.md#create-a-user) |
+| Disable an account | `Disable-ADAccount` | [Users](User-Account-Administration.md#disable-or-enable-an-account) |
+| Add someone to a group | `Add-ADGroupMember` | [Groups](Group-Administration-and-Membership.md#add-or-remove-members) |
+| Manage a computer account | `Get-ADComputer` | [Computers](Computer-Account-Administration.md) |
+| Create or change an OU | `New-ADOrganizationalUnit` | [OUs](Organizational-Unit-Administration.md) |
+| Move an object | `Move-ADObject` | [Moving and deleting](Moving-and-Deleting-AD-Objects.md#move-an-object) |
+| Restore a deleted object | `Restore-ADObject` | [Moving and deleting](Moving-and-Deleting-AD-Objects.md#restore-a-deleted-object) |
+| Interpret an error | | [Troubleshooting](Troubleshooting.md) |
+| Interpret a symbol in a command | | [Syntax reference](Syntax-Reference.md) |
 
-Already know what you're doing and just forgot the syntax? Use the **[cheat sheet](Cheat-Sheet.md)**.
+For commands without explanations, use the [cheat sheet](Cheat-Sheet.md).
 
-## New to AD? Read these in order
+## Recommended reading order
 
-1. [Active Directory basics](Active-Directory-Basics.md): domains, OUs and those long `CN=...` names
-2. [Before we begin](Before-We-Begin.md): install the module and check that it works
-3. [Basic command structure](Basic-Command-Structure.md): how to read any AD command
-4. [Your environment](Your-Environment.md): what to swap out in the examples
-5. [Finding objects](Finding-Objects.md): safe practice, since searching changes nothing
-6. [Making changes safely](Making-Changes-Safely.md): read this before your first change
+| Step | Page | What it covers |
+|---|---|---|
+| 1 | [Active Directory basics](Active-Directory-Basics.md) | Domains, OUs, groups and distinguished names |
+| 2 | [Before we begin](Before-We-Begin.md) | Installing and testing the module |
+| 3 | [Basic command structure](Basic-Command-Structure.md) | How to read any AD command |
+| 4 | [Your environment](Your-Environment.md) | Which values to replace, and how to find them |
+| 5 | [Finding objects](Finding-Objects.md) | Searching, filtering and exporting. Read-only |
+| 6 | [Making changes safely](Making-Changes-Safely.md) | Previewing and verifying changes |
+
+## How the pages are organized
+
+Each task shows the command first, followed by a table that explains its parts. Symbols that appear everywhere, such as `|` and `@{ }`, are explained in the [syntax reference](Syntax-Reference.md).
 
 ## Names used in the examples
 
-Every page uses the same made-up company, so anything below is yours to replace.
+All examples use the same fictional organization. Replace these values with your own.
 
-| Example | Stands for |
+| Example | Represents |
 |---|---|
 | `example.com`, `DC=example,DC=com` | The domain |
-| `jsmith` | Jane Smith's username |
+| `DC01` | A domain controller |
+| `jsmith` | The username of Jane Smith |
+| `bjones` | The username of a second user |
 | `App-Users` | A group |
 | `PC-012` | A computer |
 | `OU=Staff,DC=example,DC=com` | The OU that holds user accounts |
-| `DC01` | A domain controller |
