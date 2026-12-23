@@ -6,12 +6,12 @@ A reference/guide for managing Active Directory from PowerShell.
 
 | You are... | Start with |
 |---|---|
-| New to Active Directory | [Active Directory basics](docs/wiki/Active-Directory-Basics.md) |
-| Trying to get something done | [Task list](docs/wiki/Home.md) |
-| Looking for syntax | [Cheat sheet](docs/wiki/Cheat-Sheet.md) |
-| Staring at an error | [Troubleshooting](docs/wiki/Troubleshooting.md) |
+| New to Active Directory | [Active Directory basics](https://github.com/p111111111uto/Active-Directory-PowerShell-Wiki/wiki/Active-Directory-Basics) |
+| Trying to get something done | [Task list](https://github.com/p111111111uto/Active-Directory-PowerShell-Wiki/wiki) |
+| Looking for syntax | [Cheat sheet](https://github.com/p111111111uto/Active-Directory-PowerShell-Wiki/wiki/Cheat-Sheet) |
+| Staring at an error | [Troubleshooting](https://github.com/p111111111uto/Active-Directory-PowerShell-Wiki/wiki/Troubleshooting) |
 
-The examples use a made-up domain, `example.com`. [Your environment](docs/wiki/Your-Environment.md) shows how to find the values for yours.
+The examples use a made-up domain, `example.com`. [Your environment](https://github.com/p111111111uto/Active-Directory-PowerShell-Wiki/wiki/Your-Environment) shows how to find the values for yours.
 
 ## Found a mistake?
 
