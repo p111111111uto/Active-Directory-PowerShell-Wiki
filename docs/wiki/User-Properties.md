@@ -24,7 +24,10 @@ These names can be used with `-Properties`, `-Filter` and `Select-Object`. Prope
 | `AccountExpirationDate` | On request | When the account stops working. Blank means never |
 | `PasswordExpired` | On request | Whether the password must be changed before sign-in |
 | `PasswordLastSet` | On request | When the password was last changed. Blank usually means that a change is required at the next sign-in |
+| `CannotChangePassword` | On request | Whether the user is prevented from changing the password |
 | `PasswordNeverExpires` | On request | Whether the account is exempt from password expiration |
+
+For the remaining settings on the Account tab, see [Account options](User-Account-Administration.md#account-options).
 
 *Disabled*, *locked* and *expired* are separate conditions, and each has its own fix:
 

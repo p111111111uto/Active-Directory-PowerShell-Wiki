@@ -13,6 +13,7 @@ This page explains the symbols that appear in PowerShell commands. Use the brows
 | `( )` | Parentheses | Runs the contents first | `(Get-ADDomain).DNSRoot` |
 | `{ }` | Braces | Contains a block of code to run for each object | `Where-Object { $_.Enabled }` |
 | `@{ }` | Hashtable | A list of names paired with values | `@{ Title = 'Team Lead' }` |
+| `@( )` | Array | A list of values | `@('Title', 'Office')` |
 | `@name` | Splat | Passes a stored hashtable as parameters | `Set-ADUser @changes` |
 | `#` | Comment | PowerShell ignores the rest of the line | `# a note` |
 | `*` | Wildcard | Any characters, or everything. See [below](#the-asterisk) | `'*Smith*'` |

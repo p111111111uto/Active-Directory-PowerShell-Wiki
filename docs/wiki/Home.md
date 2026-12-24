@@ -9,6 +9,7 @@ A reference/guide for managing Active Directory from PowerShell. Look up the tas
 | Reset a password | `Set-ADAccountPassword` | [Users](User-Account-Administration.md#reset-a-password) |
 | Create a user | `New-ADUser` | [Users](User-Account-Administration.md#create-a-user) |
 | Disable an account | `Disable-ADAccount` | [Users](User-Account-Administration.md#disable-or-enable-an-account) |
+| Check or change account options | `Get-ADUser`, `Set-ADUser` | [Users](User-Account-Administration.md#account-options) |
 | Add someone to a group | `Add-ADGroupMember` | [Groups](Group-Administration-and-Membership.md#add-or-remove-members) |
 | Manage a computer account | `Get-ADComputer` | [Computers](Computer-Account-Administration.md) |
 | Create or change an OU | `New-ADOrganizationalUnit` | [OUs](Organizational-Unit-Administration.md) |
