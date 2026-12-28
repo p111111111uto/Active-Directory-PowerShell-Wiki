@@ -1,4 +1,4 @@
-**On this page:** [Unlock](#unlock-an-account) | [Reset a password](#reset-a-password) | [Create](#create-a-user) | [Edit](#edit-a-user) | [Rename](#rename-a-user) | [Disable or enable](#disable-or-enable-an-account) | [Set an expiration date](#set-an-expiration-date)
+**On this page:** [Unlock](#unlock-an-account) | [Reset a password](#reset-a-password) | [Create](#create-a-user) | [Edit](#edit-a-user) | [Rename](#rename-a-user) | [Disable or enable](#disable-or-enable-an-account) | [Set an expiration date](#set-an-expiration-date) | [Account options](#account-options)
 
 In every command, `-Identity jsmith` selects the user by username. Preview changes with `-WhatIf`, as described in [Making changes safely](Making-Changes-Safely.md).
 
@@ -165,3 +165,87 @@ Clear-ADAccountExpiration -Identity jsmith
 | `Clear-ADAccountExpiration` | Removes the date, so the account never expires |
 
 To allow access through June 30, enter July 1, as shown above. The Active Directory Users and Computers console displays the same setting as "End of June 30," so the two appear one day apart.
+
+## Account options
+
+These settings correspond to the **Account** tab of a user in Active Directory Users and Computers (ADUC), the graphical console.
+
+### Check the current options
+
+```powershell
+$options = @(
+    'pwdLastSet', 'CannotChangePassword', 'PasswordNeverExpires',
+    'AllowReversiblePasswordEncryption', 'LockedOut', 'AccountExpirationDate',
+    'SmartcardLogonRequired', 'AccountNotDelegated', 'DoesNotRequirePreAuth', 'Enabled'
+)
+Get-ADUser -Identity jsmith -Properties $options | Format-List -Property $options
+```
+
+| Part | Meaning |
+|---|---|
+| `$options = @( )` | Stores a list of property names in a variable |
+| `-Properties $options` | Retrieves those properties |
+| `Format-List -Property $options` | Displays only those properties, one per line |
+
+Most values are `True` or `False`. Two are different:
+
+| Property | How to read it |
+|---|---|
+| `pwdLastSet` | `0` means that the user must change the password at the next sign-in. Any other number is the date of the last change, in an internal format |
+| `AccountExpirationDate` | Blank means that the account never expires |
+
+### Change an option
+
+Each comment (`#`) is the name of the setting in ADUC. Run only the lines that are needed.
+
+```powershell
+# User must change password at next logon
+Set-ADUser -Identity jsmith -ChangePasswordAtLogon $true
+
+# User cannot change password
+Set-ADUser -Identity jsmith -CannotChangePassword $true
+
+# Password never expires
+Set-ADUser -Identity jsmith -PasswordNeverExpires $true
+
+# Store password using reversible encryption (leave this off)
+Set-ADUser -Identity jsmith -AllowReversiblePasswordEncryption $false
+
+# Unlock account
+Unlock-ADAccount -Identity jsmith
+
+# Account expires: End of January 23, 2027
+Set-ADAccountExpiration -Identity jsmith -DateTime '2027-01-24'
+
+# Account expires: Never
+Clear-ADAccountExpiration -Identity jsmith
+
+# Smart card is required for interactive logon
+Set-ADUser -Identity jsmith -SmartcardLogonRequired $true
+
+# Account is sensitive and cannot be delegated
+Set-ADUser -Identity jsmith -AccountNotDelegated $true
+
+# Do not require Kerberos preauthentication (leave this off)
+Set-ADAccountControl -Identity jsmith -DoesNotRequirePreAuth $false
+
+# Account is disabled
+Disable-ADAccount -Identity jsmith
+```
+
+`$true` selects the option and `$false` clears it. `Set-ADAccountControl` modifies account security settings, including some that `Set-ADUser` does not offer.
+
+| Parameter | Effect and typical use |
+|---|---|
+| `-ChangePasswordAtLogon` | Requires a new password at the next sign-in. Used after a reset |
+| `-CannotChangePassword` | Prevents the user from changing the password. Used for shared or service accounts |
+| `-PasswordNeverExpires` | Exempts the account from password expiration. Used for some service accounts, and generally avoided for people |
+| `-AllowReversiblePasswordEncryption` | Stores the password in a form that can be decoded back to the original text. Required only by some older applications |
+| `-DateTime` | The moment of expiration: midnight at the start of the given day. See [Set an expiration date](#set-an-expiration-date) |
+| `-SmartcardLogonRequired` | Requires a smart card, a physical card used with a PIN, instead of a password |
+| `-AccountNotDelegated` | Prevents services from acting on behalf of this account on other systems. Recommended for administrative accounts |
+| `-DoesNotRequirePreAuth` | Turns off preauthentication, the step in which Kerberos (the AD sign-in protocol) verifies the password before replying. Without it, an attacker can request data for the account and attempt to guess its password offline, an attack known as **AS-REP roasting** |
+
+> **Note:** `-ChangePasswordAtLogon $true` conflicts with `-CannotChangePassword $true` and `-PasswordNeverExpires $true`. Clear those options first.
+
+> **Warning:** Turning on `-SmartcardLogonRequired` replaces the account's password with a random value. If the option is later turned off, the password must be reset before the user can sign in with one. Confirm that the user has a working smart card first.

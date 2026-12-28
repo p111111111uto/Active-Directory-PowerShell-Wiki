@@ -33,12 +33,25 @@ Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00      # unused for 90 day
 ```powershell
 Unlock-ADAccount -Identity jsmith                                      # clear a lockout
 Set-ADAccountPassword -Identity jsmith -Reset -NewPassword (Read-Host -Prompt 'New password' -AsSecureString)
-Set-ADUser -Identity jsmith -ChangePasswordAtLogon $true               # require a new password
 Set-ADUser -Identity jsmith -Title 'Team Lead' -Department 'IT'        # edit details
 Disable-ADAccount -Identity jsmith                                     # prevent sign-in
 Enable-ADAccount -Identity jsmith                                      # allow sign-in
 Set-ADAccountExpiration -Identity jsmith -DateTime '2027-07-01'        # last day of access: June 30
 Clear-ADAccountExpiration -Identity jsmith                             # remove the expiration date
+```
+
+## Set account options
+
+[Full explanation](User-Account-Administration.md#account-options). The comments match the names in Active Directory Users and Computers.
+
+```powershell
+Set-ADUser -Identity jsmith -ChangePasswordAtLogon $true                # User must change password at next logon
+Set-ADUser -Identity jsmith -CannotChangePassword $true                 # User cannot change password
+Set-ADUser -Identity jsmith -PasswordNeverExpires $true                 # Password never expires
+Set-ADUser -Identity jsmith -AllowReversiblePasswordEncryption $false   # Reversible encryption (leave off)
+Set-ADUser -Identity jsmith -SmartcardLogonRequired $true               # Smart card is required for interactive logon
+Set-ADUser -Identity jsmith -AccountNotDelegated $true                  # Account is sensitive and cannot be delegated
+Set-ADAccountControl -Identity jsmith -DoesNotRequirePreAuth $false     # No Kerberos preauthentication (leave off)
 ```
 
 ## Manage groups
